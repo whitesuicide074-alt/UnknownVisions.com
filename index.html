@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unknown Visions</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #00eaff;
+            --accent: #ff00ff;
+            --bg: #050505;
+            --text: #eaeaea;
+            --secondary: #111;
+        }
+
+        body.light {
+            --bg: #f5f5f5;
+            --text: #111;
+            --secondary: #ddd;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            transition: background 0.4s, color 0.4s;
+        }
+
+        a { color: inherit; }
+
+        /* Loading Screen */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        #loader h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 40px;
+            color: var(--primary);
+            animation: pulse 1.5s infinite alternate;
+            letter-spacing: 6px;
+        }
+
+        @keyframes pulse {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+
+        /* Header */
+        header {
+            background: #000;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--secondary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* SVG-style logo */
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px var(--primary);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            color: var(--primary);
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 26px;
+            letter-spacing: 4px;
+            color: var(--primary);
+            text-transform: uppercase;
+            text-shadow: 0 0 15px var(--primary);
+            animation: glow 3s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--primary); }
+            to { text-shadow: 0 0 25px var(--primary); }
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        .mode-btn {
+            background: none;
+            border: 1px solid var(--primary);
+            padding: 6px 14px;
+            color: var(--primary);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: 0.3s;
+            margin-left: 20px;
+        }
+
+        .mode-btn:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        /* Hero */
+        .hero {
+            height: 90vh;
+            background: radial-gradient(circle at top, #111 0, #000 40%, #000 100%), url('https://images.unsplash.com/photo-1523275335684-37898b6baf30') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 60px;
+            color: var(--primary);
+            letter-spacing: 4px;
+            text-shadow: 0 0 25px var(--primary);
+            animation: slideDown 1.5s ease-out;
+            transform: perspective(600px) rotateX(12deg);
+        }
+
+        .hero p {
+            margin-top: 15px;
+            font-size: 18px;
+            color: #ccc;
+        }
+
+        .hero-btn {
+            margin-top: 30px;
+            padding: 12px 28px;
+            border-radius: 999px;
+            border: 1px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-40px) perspective(600px) rotateX(25deg); opacity: 0; }
+            to { transform: translateY(0) perspective(600px) rotateX(12deg); opacity: 1; }
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: auto;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 1s;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section h3 {
+            font-size: 32px;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px var(--primary);
+        }
+
+        .section p {
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        /* Brand Identity */
+        .brand-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .brand-card {
+            border: 1px solid var(--secondary);
+            border-radius: 12px;
+            padding: 18px;
+            background: rgba(0,0,0,0.4);
+        }
+
+        .swatch-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .swatch {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        .swatch.primary { background: var(--primary); }
+        .swatch.accent { background: var(--accent); }
+        .swatch.bg { background: var(--bg); }
+
+        /* Gallery / Portfolio */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--secondary);
+            background: #050505;
+            transition: 0.4s;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 0 25px var(--primary);
+        }
+
+        .gallery-caption {
+            padding: 10px 14px;
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        /* Shop */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            border-radius: 12px;
+            border: 1px solid var(--secondary);
+            padding: 18px;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .product-title {
+            font-weight: 600;
+        }
+
+        .product-price {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .product-btn {
+            margin-top: 10px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+            align-self: flex-start;
+        }
+
+        .product-btn:hover {
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        /* Contact */
+        form {
+            margin-top: 20px;
+            display: grid;
+            gap: 15px;
+            max-width: 500px;
+        }
+
+        input, textarea {
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--secondary);
+            background: transparent;
+            color: var(--text);
+            font-family: inherit;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0,234,255,0.4);
+        }
+
+        .submit-btn {
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+            width: fit-content;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 0 18px var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 60px;
+            border-top: 1px solid var(--secondary);
+            color: #777;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            nav {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .hero h2 {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Loading Screen -->
+<div id="loader">
+    <h1>Unknown Visions</h1>
+</div>
+
+<header>
+    <div class="logo-wrapper">
+        <div class="logo-icon">UV</div>
+        <div class="logo-text">Unknown Visions</div>
+    </div>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#brand">Brand</a>
+        <a href="#work">Portfolio</a>
+        <a href="#shop">Shop</a>
+        <a href="#contact">Contact</a>
+        <button class="mode-btn" onclick="toggleMode()">Mode</button>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-inner">
+        <h2>Design Beyond the Visible</h2>
+        <p>Futuristic visuals, bold identity, and unseen ideas brought to life.</p>
+        <button class="hero-btn" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">
+            View the Vision
+        </button>
+    </div>
+</section>
+
+<section id="about" class="section">
+    <h3>About Unknown Visions</h3>
+    <p>
+        Unknown Visions is a design brand built for those who don’t fit inside the usual frame.  
+        We create futuristic visuals, bold branding, and digital experiences that feel like they’re 
+        from the next dimension. Every project is a story — crafted with intention, detail, and edge.
+    </p>
+</section>
+
+<section id="brand" class="section">
+    <h3>Brand Identity</h3>
+    <p>Here’s the core identity of Unknown Visions — how it looks, feels, and speaks.</p>
+
+    <div class="brand-grid">
+        <div class="brand-card">
+            <strong>Colors</strong>
+            <p>Neon cyber aesthetic with deep contrast.</p>
+            <div class="swatch-row">
+                <div class="swatch primary"></div>
+                <div class="swatch accent"></div>
+                <div class="swatch bg"></div>
+            </div>
+        </div>
+        <div class="brand-card">
+            <strong>Fonts</strong>
+            <p>
+                Logo & headings: <em>Orbitron</em><br>
+                Body: <em>Poppins</em><br>
+                Style: Futuristic, clean, confident.
+            </p>
+        </div>
+        <div class="brand-card">
+            <strong>Vibe</strong>
+            <p>
+                Futuristic · Bold · Minimal · Mysterious  
+                Built for creators, brands, and visionaries who want to stand out.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="work" class="section">
+    <h3>Portfolio</h3>
+    <p>A glimpse into the Unknown Visions universe — concept visuals, interfaces, and brand moments.</p>
+    <div class="gallery">
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085" alt="Futuristic workspace" />
+            <div class="gallery-caption">Neon interface concept for a creative studio.</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1503602642458-232111445657" alt="Abstract design" />
+            <div class="gallery-caption">Abstract brand visuals for a digital label.</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7" alt="Creative layout" />
+            <div class="gallery-caption">Minimal layout for a fashion‑forward brand.</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f" alt="Team collaboration" />
+            <div class="gallery-caption">Collaborative design session for a launch campaign.</div>
+        </div>
+    </div>
+</section>
+
+<section id="shop" class="section">
+    <h3>Shop</h3>
+    <p>Concept products for the Unknown Visions brand. These are placeholders you can turn into real offers.</p>
+    <div class="shop-grid">
+        <div class="product-card">
+            <div class="product-title">Unknown Visions Logo Pack</div>
+            <div class="product-price">$49</div>
+            <p>High‑res logo files, social icons, and brand marks ready to use.</p>
+            <button class="product-btn">Coming Soon</button>
+        </div>
+        <div class="product-card">
+            <div class="product-title">Brand Identity Kit</div>
+            <div class="product-price">$129</div>
+            <p>Colors, fonts, mockups, and guidelines for a full visual system.</p>
+            <button class="product-btn">Coming Soon</button>
+        </div>
+        <div class="product-card">
+            <div class="product-title">Custom Cover Art</div>
+            <div class="product-price">$79</div>
+            <p>One‑of‑one cover art for music, podcasts, or digital drops.</p>
+            <button class="product-btn">Coming Soon</button>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="section">
+    <h3>Contact</h3>
+    <p>Ready to build something different? Reach out and share your vision.</p>
+
+    <form action="mailto:unknownvisions@design.com" method="post" enctype="text/plain">
+        <input type="text" name="name" placeholder="Your name" required />
+        <input type="email" name="email" placeholder="Your email" required />
+        <textarea name="message" placeholder="Tell me about your project" required></textarea>
+        <button type="submit" class="submit-btn">Send Message</button>
+    </form>
+
+    <p style="margin-top:15px;font-size:14px;">
+        Or connect on Instagram: <strong>@unknownvisions</strong>
+    </p>
+</section>
+
+<footer>
+    © 2026 Unknown Visions — All Rights Reserved · Designed for the unseen.
+</footer>
+
+<script>
+    // Loading Screen
+    window.addEventListener("load", () => {
+        const loader = document.getElementById("loader");
+        loader.style.opacity = "0";
+        setTimeout(() => loader.style.display = "none", 400);
+    });
+
+    // Scroll Animation
+    const sections = document.querySelectorAll(".section");
+    const reveal = () => {
+        sections.forEach(sec => {
+            const top = sec.getBoundingClientRect().top;
+            if (top < window.innerHeight - 100) {
+                sec.classList.add("visible");
+            }
+        });
+    };
+    window.addEventListener("scroll", reveal);
+    reveal();
+
+    // Mode Switch
+    function toggleMode() {
+        document.body.classList.toggle("light");
+    }
+</script>
+
+</body>
+</html>
